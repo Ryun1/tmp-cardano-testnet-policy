@@ -1,56 +1,123 @@
-
 # Cardano Testnet Purpose and Upgrade Policy
 
 ### Why this policy?
 
-Testnets have had no formalised purpose and upgrade policy,
-clarity give the ecosystem.
+Cardano's testnets have historically operated without a formalised statement of
+purpose or upgrade policy.
+As a result, the ecosystem has lacked a shared understanding of what each
+network is for, who it serves, and how and when it will be upgraded.
+
+This document sets out that purpose and upgrade policy so that developers,
+stake pool operators, exchanges, and tooling providers can plan their own work
+with confidence and rely on predictable network behaviour.
 
 ### Historical Context
 
-The desired intent for the testnets were
+The Preview and PreProd testnets grew up around two distinct intents:
 
-- Preview:
-- PreProd:
+- **Preview:** an early, faster-moving network for testing against upcoming
+  node and protocol releases ahead of production.
+- **PreProd:** a production-like staging network that mirrors mainnet as closely
+  as possible for final validation before a mainnet upgrade.
+
+### Comparison Table
+
+| | Preview | PreProd | Alternate (e.g. SanchoNet, DijkstraNet) |
+| --- | --- | --- | --- |
+| **Purpose** | Test upcoming releases and features ahead of production | Production-like final staging before mainnet | Bleeding-edge testing of specific new features |
+| **Parameters** | Mainnet-like, one-day epochs | Match mainnet, five-day epochs | Tailored, may diverge from mainnet |
+| **Targeted node version** | Mainnet-ready candidates, ahead of mainnet | Mainnet-ready (current or next mainnet) | Any, often very early or experimental |
+| **Stake distribution** | Majority controlled by IO | Majority controlled by IO | Small set of SPOs |
+| **Desired participants** | dApp developers, tooling, SPOs validating early | SPOs, exchanges, dApp operators doing final testing | Core developers, feature teams, early adopters |
+| **Long-lived** | Yes | Yes | Unlikely |
+| **Hard forks** | Yes — generally forks first | Yes — after Preview, before mainnet | Not formally |
+| **Upgrade timeline** | Within three months of mainnet | Within one month of mainnet | Follows feature needs |
 
 ### Preview Testnet
 
 #### Purpose
 
+Preview is the forward-looking public testnet.
+It exists so the ecosystem can exercise upcoming node releases and protocol
+features before they reach production,
+giving developers and operators time to adapt.
+
+Its faster epochs let participants observe epoch-boundary behaviour like
+rewards, parameter updates, and era transitions daily.
+
 #### Parameters
 
-Similar to mainnet, but faster epochs.
-Desired Node release: mainnet ready
+Protocol parameters track mainnet closely,
+but epochs are shorter (one day, versus five days on mainnet) to speed up
+iteration.
+
+#### Nodes
+
+Mainnet-ready release candidates,
+run ahead of mainnet.
+
+Majority of stake controlled by IO.
 
 #### Desired Participants
 
-#### Longlived
+Everyone who wants to test new features.
 
-Desired yes
+#### Long-lived
+
+Yes.
+Preview is intended to be long-lived,
+stability is not a certain and is not reset under normal circumstances.
 
 #### Hard Forks
 
-Used in HF process: yes, generally forks X before mainnet fork
+Used in the hard-fork process: yes
+
+Preview is generally hard-forked to a new protocol version first,
+ahead of PreProd and mainnet.
+
+Upgrade timeline: aimmed to be upgraded within three month of mainnet.
 
 ### PreProd Testnet
 
 #### Purpose
 
+PreProd is the production-like staging network.
+It mirrors mainnet configuration as faithfully as possible so that releases can
+be validated under realistic conditions before they are deployed to mainnet.
+It is the last checkpoint before a change reaches production.
+
 #### Parameters
 
-Matching mainnet.
-Desired Node release: mainnet ready
+Protocol parameters match mainnet,
+including a five-day epoch length,
+so that behaviour observed here is representative of mainnet.
+
+#### Targeted Node Version
+
+Mainnet-ready.
+PreProd runs the node version currently deployed to (or next heading for)
+mainnet, matching production as closely as possible.
+
+Majority of stake controlled by IO.
 
 #### Desired Participants
 
-#### Longlived
+Stake pool operators, exchanges, and dApp operators who need a mainnet-faithful
+environment for final integration testing and release rehearsal.
 
-Yes
+#### Long-lived
+
+Yes.
+PreProd is long-lived and stable, supporting persistent infrastructure that
+mirrors a participant's mainnet setup.
 
 #### Hard Forks
 
-Used in HF process: yes, generally forks X before mainnet fork
+Used in the hard-fork process: yes.
+PreProd is hard-forked to a new protocol version after Preview and before
+mainnet, serving as the final rehearsal of the upgrade.
 
+Upgrade timeline: aimmed to be upgraded within one month of mainnet.
 
 ### Alternate Testnets
 
@@ -58,19 +125,36 @@ i.e. SanchoNet, DijkstraNet
 
 #### Purpose
 
-Can be anything.
-Often specific bleeding edge network for new releases and testing specific new features.
+Purpose-built networks that can target anything.
+They are typically bleeding-edge networks spun up to develop and test specific
+new features or releases.
 
 #### Parameters
 
-Desired Node release: any, likely very early releases
+Parameters are tailored to whatever the network is testing and may diverge 
+significantly from mainnet.
+
+#### Targeted Node Version
+
+Any, often very early or experimental builds.
+The node version follows the needs of the feature under development rather than
+the production release schedule.
+
+Small set of SPOs.
 
 #### Desired Participants
 
-#### Longlived
+Core developers, feature teams, and early adopters who want to engage with a
+specific new capability while it is still under active development.
 
-Unlikely
+#### Long-lived
+
+Unlikely.
+These networks are usually created for a particular purpose and are likely
+to be reset often.
 
 #### Hard Forks
 
-Used in HF process: not formally 
+Used in the hard-fork process: not formally.
+Their upgrade cadence follows the needs of the feature being developed rather
+than the production release process.
