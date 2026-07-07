@@ -13,7 +13,11 @@ with confidence and rely on predictable network behaviour.
 
 ### Historical Context
 
-The Preview and PreProd testnets grew up around two distinct intents:
+Cardano originally ran a single public testnet.
+That network eventually became unrecoverable,
+and at around the same time there was demand for a network with shorter epochs
+to speed up testing.
+Out of this, two replacement networks were created:
 
 - **Preview:** an early, faster-moving network for testing against upcoming
   node and protocol releases ahead of production.
@@ -28,10 +32,11 @@ The Preview and PreProd testnets grew up around two distinct intents:
 | **Parameters** | Mainnet-like, one-day epochs | Match mainnet, five-day epochs | Tailored, may diverge from mainnet |
 | **Targeted node version** | Mainnet-ready candidates, ahead of mainnet | Mainnet-ready (current or next mainnet) | Any, often very early or experimental |
 | **Stake distribution** | Majority controlled by IO | Majority controlled by IO | Small set of SPOs |
+| **Maintenance** | IO-maintained (block producers, relays, faucet, governance) | IO-maintained (block producers, relays, faucet, governance) | Maintained by the sponsoring feature team or community members |
 | **Desired participants** | dApp developers, tooling, SPOs validating early | SPOs, exchanges, dApp operators doing final testing | Core developers, feature teams, early adopters |
 | **Long-lived** | Yes | Yes | Unlikely |
 | **Hard forks** | Yes — generally forks first | Yes — after Preview, before mainnet | Not formally |
-| **Upgrade timeline** | Within three months of mainnet | Within one month of mainnet | Follows feature needs |
+| **Upgrade timeline** | At least three months before mainnet | At least one month before mainnet | Follows feature needs |
 
 ### Preview Testnet
 
@@ -58,6 +63,13 @@ run ahead of mainnet.
 
 Majority of stake controlled by IO.
 
+#### Maintenance
+
+IO commits to maintaining the core network infrastructure:
+running a majority of block producers,
+operating public relays,
+and providing the testnet faucet.
+
 #### Desired Participants
 
 Everyone who wants to test new features.
@@ -75,7 +87,9 @@ Used in the hard-fork process: yes
 Preview is generally hard-forked to a new protocol version first,
 ahead of PreProd and mainnet.
 
-Upgrade timeline: aimmed to be upgraded within three month of mainnet.
+Upgrade timeline: hard-forked at least three months before the corresponding
+mainnet hard fork,
+guaranteeing the ecosystem a minimum three-month testing window.
 
 ### PreProd Testnet
 
@@ -100,6 +114,13 @@ mainnet, matching production as closely as possible.
 
 Majority of stake controlled by IO.
 
+#### Maintenance
+
+IO commits to maintaining the core network infrastructure:
+running a majority of block producers,
+operating public relays,
+and providing the testnet faucet.
+
 #### Desired Participants
 
 Stake pool operators, exchanges, and dApp operators who need a mainnet-faithful
@@ -117,7 +138,9 @@ Used in the hard-fork process: yes.
 PreProd is hard-forked to a new protocol version after Preview and before
 mainnet, serving as the final rehearsal of the upgrade.
 
-Upgrade timeline: aimmed to be upgraded within one month of mainnet.
+Upgrade timeline: hard-forked at least one month before the corresponding
+mainnet hard fork,
+guaranteeing a minimum one-month final validation window.
 
 ### Alternate Testnets
 
