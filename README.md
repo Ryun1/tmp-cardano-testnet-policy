@@ -68,6 +68,7 @@ Majority of stake controlled by IO.
 IO commits to maintaining the core network infrastructure:
 running a majority of block producers,
 operating public relays,
+supporting governance actions,
 and providing the testnet faucet.
 
 #### Desired Participants
@@ -119,6 +120,7 @@ Majority of stake controlled by IO.
 IO commits to maintaining the core network infrastructure:
 running a majority of block producers,
 operating public relays,
+supporting governance actions,
 and providing the testnet faucet.
 
 #### Desired Participants
